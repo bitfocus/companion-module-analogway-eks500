@@ -1,3 +1,13 @@
+## 2.0.2
+
+- Stop status polls when TCP drops and cancel pending work when the connection changes or is disabled. Each batch stops on its first failed send.
+- Prevent overlapping memory copy commands from mixing together.
+- Added an independent local UDP feedback port so multiple Eikos connections can use the same device port. Upgrades retain the previous local bind port.
+- Preserve connection settings when Companion upgrades a button or page import without a connection configuration.
+- Documented the input and memory values accepted in expression mode while preserving saved values.
+- Restored the API 2.0 template workflow, added a separate regression test workflow, and enabled distributable build artifacts.
+- Expanded setup, controls, upgrade, and troubleshooting documentation.
+
 ## 2.0.1
 
 - Added an upgrade script so buttons created with v1.0.2 (legacy input, frame, logo and user preset actions) keep valid dropdown and number values.

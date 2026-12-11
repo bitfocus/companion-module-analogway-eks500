@@ -42,6 +42,10 @@ export const MEMORY_CHOICES: DropdownChoice[] = Array.from({ length: 8 }, (_, in
 	label: `Memory ${index + 1}`,
 }))
 
+export const INPUT_INDEX_EXPRESSION = 'Input 1–6 = 0–5, DVI 1–2 = 8–9, SDI 1–4 = 10–13.'
+export const MEMORY_EXPRESSION = 'Memory 1–8 = 3–10.'
+export const PRESET_EXPRESSION = `Current (Program) = 0, Next (Preview) = 1, Previous = 2. ${MEMORY_EXPRESSION}`
+
 export const LAYER_CHOICES: DropdownChoice[] = [
 	{ id: 0, label: 'Background frame — Output 1' },
 	{ id: 1, label: 'Background frame — Output 2 (Matrix)' },

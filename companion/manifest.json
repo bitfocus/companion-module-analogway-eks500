@@ -5,7 +5,7 @@
 	"name": "Analog Way Eikos EKS500",
 	"shortname": "Eikos EKS500",
 	"description": "Control and monitor an Analog Way Eikos EKS500 video switcher",
-	"version": "2.0.1",
+	"version": "2.0.2",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-analogway-eks500.git",
 	"bugs": "https://github.com/bitfocus/companion-module-analogway-eks500/issues",
@@ -18,6 +18,6 @@
 	},
 	"legacyIds": [],
 	"manufacturer": "Analog Way",
-	"products": ["Eikos", "EKS500"],
+	"products": ["Eikos EKS500"],
 	"keywords": ["video", "switcher", "presentation", "matrix", "scaler"]
 }

@@ -4,14 +4,17 @@ import {
 	AUDIO_PARAMETER_CHOICES,
 	COPY_SCOPE_CHOICES,
 	INPUT_INDEX_CHOICES,
+	INPUT_INDEX_EXPRESSION,
 	INPUT_PARAMETER_CHOICES,
 	LAYER_CHOICES,
 	LAYER_PARAMETER_CHOICES,
 	LAYER_SOURCE_CHOICES,
 	MEMORY_CHOICES,
+	MEMORY_EXPRESSION,
 	OUTPUT_CHOICES,
 	OUTPUT_PARAMETER_CHOICES,
 	PRESET_CHOICES,
+	PRESET_EXPRESSION,
 	SOURCE_CHOICES,
 	SYSTEM_PARAMETER_CHOICES,
 } from './choices.js'
@@ -73,13 +76,29 @@ export function UpdateActions(self: ModuleInstance): void {
 		'LOGO 2': legacyPictureAction(self, 'Logo 2 (legacy)', 7),
 		ps: {
 			name: 'Recall user preset to Preview (legacy)',
-			options: [{ id: 'preset', type: 'dropdown', label: 'Preset', default: 3, choices: MEMORY_CHOICES }],
+			options: [
+				{
+					id: 'preset',
+					type: 'dropdown',
+					label: 'Preset',
+					default: 3,
+					choices: MEMORY_CHOICES,
+					expressionDescription: MEMORY_EXPRESSION,
+				},
+			],
 			callback: async (event) => self.copyPreset(event.options.preset, 1, 0),
 		},
 		select_source: {
 			name: 'Layer: Select source / frame / logo',
 			options: [
-				{ id: 'preset', type: 'dropdown', label: 'Preset', default: 1, choices: PRESET_CHOICES },
+				{
+					id: 'preset',
+					type: 'dropdown',
+					label: 'Preset',
+					default: 1,
+					choices: PRESET_CHOICES,
+					expressionDescription: PRESET_EXPRESSION,
+				},
 				{ id: 'layer', type: 'dropdown', label: 'Layer', default: 2, choices: LAYER_CHOICES },
 				{
 					id: 'source',
@@ -95,8 +114,22 @@ export function UpdateActions(self: ModuleInstance): void {
 		memory_copy: {
 			name: 'Preset memory: Recall / store by copying',
 			options: [
-				{ id: 'from', type: 'dropdown', label: 'Copy from', default: 3, choices: PRESET_CHOICES },
-				{ id: 'to', type: 'dropdown', label: 'Copy to', default: 1, choices: PRESET_CHOICES },
+				{
+					id: 'from',
+					type: 'dropdown',
+					label: 'Copy from',
+					default: 3,
+					choices: PRESET_CHOICES,
+					expressionDescription: PRESET_EXPRESSION,
+				},
+				{
+					id: 'to',
+					type: 'dropdown',
+					label: 'Copy to',
+					default: 1,
+					choices: PRESET_CHOICES,
+					expressionDescription: PRESET_EXPRESSION,
+				},
 				{ id: 'scope', type: 'dropdown', label: 'Scope', default: 0, choices: COPY_SCOPE_CHOICES },
 			],
 			callback: async (event) => self.copyPreset(event.options.from, event.options.to, event.options.scope),
@@ -109,7 +142,14 @@ export function UpdateActions(self: ModuleInstance): void {
 		input_freeze: {
 			name: 'Input: Set freeze',
 			options: [
-				{ id: 'input', type: 'dropdown', label: 'Input', default: 0, choices: INPUT_INDEX_CHOICES },
+				{
+					id: 'input',
+					type: 'dropdown',
+					label: 'Input',
+					default: 0,
+					choices: INPUT_INDEX_CHOICES,
+					expressionDescription: INPUT_INDEX_EXPRESSION,
+				},
 				{ id: 'freeze', type: 'checkbox', label: 'Frozen', default: true },
 			],
 			callback: async (event) =>
@@ -117,13 +157,29 @@ export function UpdateActions(self: ModuleInstance): void {
 		},
 		input_autoset: {
 			name: 'Input: Auto-set',
-			options: [{ id: 'input', type: 'dropdown', label: 'Input', default: 0, choices: INPUT_INDEX_CHOICES }],
+			options: [
+				{
+					id: 'input',
+					type: 'dropdown',
+					label: 'Input',
+					default: 0,
+					choices: INPUT_INDEX_CHOICES,
+					expressionDescription: INPUT_INDEX_EXPRESSION,
+				},
+			],
 			callback: async (event) => self.sendCommand(buildWriteCommand('Ii', 1, [event.options.input])),
 		},
 		layer_parameter: {
 			name: 'Layer: Set documented parameter',
 			options: [
-				{ id: 'preset', type: 'dropdown', label: 'Preset', default: 1, choices: PRESET_CHOICES },
+				{
+					id: 'preset',
+					type: 'dropdown',
+					label: 'Preset',
+					default: 1,
+					choices: PRESET_CHOICES,
+					expressionDescription: PRESET_EXPRESSION,
+				},
 				{ id: 'layer', type: 'dropdown', label: 'Layer', default: 3, choices: LAYER_CHOICES },
 				{ id: 'code', type: 'dropdown', label: 'Parameter', default: 'pH', choices: LAYER_PARAMETER_CHOICES },
 				numericValueOption,
@@ -136,7 +192,14 @@ export function UpdateActions(self: ModuleInstance): void {
 		input_parameter: {
 			name: 'Input: Set documented parameter',
 			options: [
-				{ id: 'input', type: 'dropdown', label: 'Input', default: 0, choices: INPUT_INDEX_CHOICES },
+				{
+					id: 'input',
+					type: 'dropdown',
+					label: 'Input',
+					default: 0,
+					choices: INPUT_INDEX_CHOICES,
+					expressionDescription: INPUT_INDEX_EXPRESSION,
+				},
 				{ id: 'code', type: 'dropdown', label: 'Parameter', default: 'Sg', choices: INPUT_PARAMETER_CHOICES },
 				numericValueOption,
 			],
