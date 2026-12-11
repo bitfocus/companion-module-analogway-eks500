@@ -1,11 +1,13 @@
 import type ModuleInstance from './main.js'
 import {
 	INPUT_INDEX_CHOICES,
+	INPUT_INDEX_EXPRESSION,
 	LAYER_CHOICES,
 	LAYER_SOURCE_CHOICES,
 	MODE_CHOICES,
 	OUTPUT_CHOICES,
 	PRESET_CHOICES,
+	PRESET_EXPRESSION,
 } from './choices.js'
 import { stateKey } from './protocol.js'
 
@@ -31,7 +33,14 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			type: 'boolean',
 			defaultStyle: activeStyle,
 			options: [
-				{ id: 'preset', type: 'dropdown', label: 'Preset', default: 0, choices: PRESET_CHOICES },
+				{
+					id: 'preset',
+					type: 'dropdown',
+					label: 'Preset',
+					default: 0,
+					choices: PRESET_CHOICES,
+					expressionDescription: PRESET_EXPRESSION,
+				},
 				{ id: 'layer', type: 'dropdown', label: 'Layer', default: 2, choices: LAYER_CHOICES },
 				{ id: 'source', type: 'dropdown', label: 'Source / frame / logo', default: 1, choices: LAYER_SOURCE_CHOICES },
 			],
@@ -43,14 +52,32 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Input signal detected',
 			type: 'boolean',
 			defaultStyle: activeStyle,
-			options: [{ id: 'input', type: 'dropdown', label: 'Input', default: 0, choices: INPUT_INDEX_CHOICES }],
+			options: [
+				{
+					id: 'input',
+					type: 'dropdown',
+					label: 'Input',
+					default: 0,
+					choices: INPUT_INDEX_CHOICES,
+					expressionDescription: INPUT_INDEX_EXPRESSION,
+				},
+			],
 			callback: (feedback) => Number(self.state.get(stateKey('sF', [feedback.options.input])) ?? 0) > 2,
 		},
 		input_frozen: {
 			name: 'Input is frozen',
 			type: 'boolean',
 			defaultStyle: { bgcolor: 0x0066cc, color: 0xffffff },
-			options: [{ id: 'input', type: 'dropdown', label: 'Input', default: 0, choices: INPUT_INDEX_CHOICES }],
+			options: [
+				{
+					id: 'input',
+					type: 'dropdown',
+					label: 'Input',
+					default: 0,
+					choices: INPUT_INDEX_CHOICES,
+					expressionDescription: INPUT_INDEX_EXPRESSION,
+				},
+			],
 			callback: (feedback) => Number(self.state.get(stateKey('Sf', [feedback.options.input]))) === 1,
 		},
 		output_black: {
