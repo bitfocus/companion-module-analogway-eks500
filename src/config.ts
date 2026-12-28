@@ -3,6 +3,7 @@ import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 export type ModuleConfig = {
 	host: string
 	port: number
+	localUdpPort?: number
 	protocol: 'tcp' | 'udp'
 	pollInterval: number
 }
@@ -20,7 +21,7 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 		{
 			type: 'number',
 			id: 'port',
-			label: 'Port',
+			label: 'Eikos device port',
 			width: 3,
 			min: 1,
 			max: 65535,
@@ -32,6 +33,7 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 			label: 'Protocol',
 			width: 3,
 			default: 'tcp',
+			disableAutoExpression: true,
 			choices: [
 				{ id: 'tcp', label: 'TCP (recommended)' },
 				{ id: 'udp', label: 'UDP' },
@@ -47,12 +49,23 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 			default: 2000,
 		},
 		{
+			type: 'number',
+			id: 'localUdpPort',
+			label: 'Local UDP feedback port',
+			width: 6,
+			min: 1,
+			max: 65535,
+			default: 10500,
+			isVisibleExpression: '$(options:protocol) == "udp"',
+		},
+		{
 			type: 'static-text',
 			id: 'udp_note',
 			label: 'UDP feedback',
+			isVisibleExpression: '$(options:protocol) == "udp"',
 			width: 6,
 			value:
-				'For UDP feedback, configure the Eikos Remote Address and Remote Port to point back to this Companion host.',
+				'Set the Eikos Remote Address to the Companion host IP and its Remote Port to the Local UDP feedback port. Use a different local port for each UDP connection on this host.',
 		},
 	]
 }

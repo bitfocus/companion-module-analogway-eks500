@@ -11,7 +11,9 @@ function UpgradeLegacyConfig(
 	_context: CompanionUpgradeContext<ModuleConfig>,
 	props: CompanionStaticUpgradeProps<ModuleConfig, undefined>,
 ): CompanionStaticUpgradeResult<ModuleConfig, undefined> {
-	const oldConfig = (props.config ?? {}) as unknown as Record<string, unknown>
+	if (!props.config) return { updatedConfig: null, updatedActions: [], updatedFeedbacks: [] }
+
+	const oldConfig = props.config as unknown as Record<string, unknown>
 	if (!('prot' in oldConfig) && 'protocol' in oldConfig && 'port' in oldConfig && 'pollInterval' in oldConfig) {
 		return { updatedConfig: null, updatedActions: [], updatedFeedbacks: [] }
 	}
@@ -68,7 +70,23 @@ function UpgradeLegacyNumericOptions(
 	return { updatedConfig: null, updatedActions, updatedFeedbacks: [] }
 }
 
+function UpgradeUdpFeedbackPort(
+	_context: CompanionUpgradeContext<ModuleConfig>,
+	props: CompanionStaticUpgradeProps<ModuleConfig, undefined>,
+): CompanionStaticUpgradeResult<ModuleConfig, undefined> {
+	const config = props.config
+	return {
+		updatedConfig:
+			config?.protocol === 'udp' && config.localUdpPort == null
+				? { ...config, localUdpPort: config.port ?? 10500 }
+				: null,
+		updatedActions: [],
+		updatedFeedbacks: [],
+	}
+}
+
 export const UpgradeScripts: CompanionStaticUpgradeScript<ModuleConfig>[] = [
 	UpgradeLegacyConfig,
 	UpgradeLegacyNumericOptions,
+	UpgradeUdpFeedbackPort,
 ]
