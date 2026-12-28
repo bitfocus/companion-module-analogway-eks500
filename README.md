@@ -4,7 +4,7 @@ Control the original Analog Way Eikos EKS500 video switcher over Ethernet. Use C
 
 ## Compatibility
 
-The 2.x module requires Companion 4.3 or later and uses Companion API 2.0 and Node 22. It targets the original Eikos EKS500. Eikos² and other Analog Way models are outside the supported scope. This release candidate was exercised with simulated TCP and UDP devices. Hardware and firmware verification is pending.
+The 2.x module requires Companion 4.3 or later and uses Companion API 2.0 and Node 22. It targets the original Eikos EKS500. Eikos² and other Analog Way models are outside the supported scope. This release was tested with simulated TCP and UDP devices and on EKS500 hardware.
 
 ## Connect the switcher
 
